@@ -1,0 +1,2 @@
+[console_scripts]
+basic-network-sniffer = basic_network_sniffer.cli:main

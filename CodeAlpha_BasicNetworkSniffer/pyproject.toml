@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "basic-network-sniffer"
+version = "1.0.0"
+description = "A bounded, educational IPv4 packet inspection tool"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { file = "LICENSE" }
+authors = [{ name = "CodeAlpha Intern Project" }]
+classifiers = ["Programming Language :: Python :: 3", "Programming Language :: Python :: 3.11", "Topic :: System :: Networking :: Monitoring"]
+dependencies = []
+
+[project.optional-dependencies]
+capture = ["scapy>=2.5,<3"]
+
+[project.scripts]
+basic-network-sniffer = "basic_network_sniffer.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

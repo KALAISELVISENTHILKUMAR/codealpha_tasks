@@ -1,0 +1,13 @@
+LICENSE
+README.md
+pyproject.toml
+src/basic_network_sniffer/__init__.py
+src/basic_network_sniffer/cli.py
+src/basic_network_sniffer/inspector.py
+src/basic_network_sniffer.egg-info/PKG-INFO
+src/basic_network_sniffer.egg-info/SOURCES.txt
+src/basic_network_sniffer.egg-info/dependency_links.txt
+src/basic_network_sniffer.egg-info/entry_points.txt
+src/basic_network_sniffer.egg-info/requires.txt
+src/basic_network_sniffer.egg-info/top_level.txt
+tests/test_inspector.py
