@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CodeAlpha Secure Coding Review — Audit Report</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --border: #334155;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --high: #ef4444;
+      --medium: #f59e0b;
+      --low: #3b82f6;
+      --pass: #22c55e;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 2rem 1.25rem;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    .container { max-width: 1180px; margin: 0 auto; }
+    header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1.25rem;
+      margin-bottom: 1.75rem;
+    }
+    h1 { margin: 0 0 0.35rem 0; font-size: 1.75rem; color: #f8fafc; }
+    h2 { margin-top: 2rem; font-size: 1.25rem; color: var(--accent); }
+    .meta { color: var(--muted); font-size: 0.9rem; }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.75rem;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem 1.1rem;
+    }
+    .kpi-label { color: var(--muted); font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi-value { font-size: 1.75rem; font-weight: 700; margin-top: 0.25rem; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      font-size: 0.9rem;
+    }
+    th, td {
+      padding: 0.75rem 0.85rem;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: #0b1220; color: #cbd5e1; font-weight: 600; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      background: #0b1220;
+      padding: 0.12rem 0.35rem;
+      border-radius: 4px;
+      font-size: 0.84rem;
+      color: #bae6fd;
+    }
+    pre.snippet {
+      margin: 0.4rem 0 0 0;
+      padding: 0.45rem 0.6rem;
+      background: #0b1220;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow-x: auto;
+      font-size: 0.8rem;
+      color: #fca5a5;
+    }
+    .badge {
+      display: inline-block;
+      padding: 0.18rem 0.55rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+    .badge-high { background: rgba(239, 68, 68, 0.2); color: #fca5a5; border: 1px solid var(--high); }
+    .badge-medium { background: rgba(245, 158, 11, 0.2); color: #fcd34d; border: 1px solid var(--medium); }
+    .badge-low { background: rgba(59, 130, 246, 0.2); color: #93c5fd; border: 1px solid var(--low); }
+    .status-pass { background: rgba(34, 197, 94, 0.2); color: #86efac; border: 1px solid var(--pass); }
+    .status-fail { background: rgba(239, 68, 68, 0.2); color: #fca5a5; border: 1px solid var(--high); }
+    .demo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1rem;
+    }
+    .demo-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.6rem;
+    }
+    .demo-card p { margin: 0.3rem 0; font-size: 0.88rem; }
+    footer {
+      margin-top: 2.5rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>CodeAlpha Secure Coding Review — Audit Dashboard</h1>
+      <div class="meta">Generated: 2026-12-06 13:06:17 UTC · Educational Static Analysis &amp; Remediation Suite</div>
+    </header>
+
+    <section class="kpi-grid">
+      <div class="card">
+        <div class="kpi-label">Flawed Sample Findings</div>
+        <div class="kpi-value">7</div>
+        <div class="meta">High: 4 · Medium: 3 · Low: 0</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">Remediated Module Findings</div>
+        <div class="kpi-value">0</div>
+        <div class="meta">Target: audit_demo/secure_app.py</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">Live Defensive Demos</div>
+        <div class="kpi-value">7/7</div>
+        <div class="meta">In-memory verification passed</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">Unit Test Suite</div>
+        <div class="kpi-value">PASS</div>
+        <div class="meta">Tests executed: 19</div>
+      </div>
+    </section>
+
+    <h2>1. Static Analysis Findings (Before Remediation)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Rule</th>
+          <th>Severity</th>
+          <th>CWE / OWASP</th>
+          <th>Finding</th>
+          <th>Evidence</th>
+          <th>Remediation</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>SCR-05</strong></td><td><span class='badge badge-high'>HIGH</span></td><td><code>CWE-798</code><br><small>A07:2021 Identification &amp; Auth Failures</small></td><td><strong>Hardcoded secret or credential in source</strong><br><small>Variable &#x27;api_secret_token&#x27; appears to assign a hardcoded secret literal.</small></td><td><code>flawed_app.py.txt:10</code><pre class='snippet'>API_SECRET_TOKEN = &quot;demo-placeholder-secret-value&quot;</pre></td><td>Load secrets from environment variables or a secret manager (e.g., get_configured_secret).</td></tr>
+<tr><td><strong>SCR-01</strong></td><td><span class='badge badge-high'>HIGH</span></td><td><code>CWE-89</code><br><small>A03:2021 Injection</small></td><td><strong>SQL query built via string formatting/concatenation</strong><br><small>Dynamic string passed to SQL execute(); untrusted data can alter query syntax.</small></td><td><code>flawed_app.py.txt:18</code><pre class='snippet'>return cursor.execute(query)</pre></td><td>Use a constant SQL statement with bound parameters: cursor.execute(&#x27;... WHERE col = ?&#x27;, (value,)).</td></tr>
+<tr><td><strong>SCR-06</strong></td><td><span class='badge badge-high'>HIGH</span></td><td><code>CWE-22</code><br><small>A01:2021 Broken Access Control</small></td><td><strong>Unvalidated dynamic file path in open()</strong><br><small>File path constructed dynamically without canonical directory boundary verification.</small></td><td><code>flawed_app.py.txt:39</code><pre class='snippet'>with open(full_path, &quot;r&quot;, encoding=&quot;utf-8&quot;) as handle:</pre></td><td>Validate filename allowlist and verify Path.resolve().is_relative_to(base_dir) (see safe_join_path).</td></tr>
+<tr><td><strong>SCR-07</strong></td><td><span class='badge badge-high'>HIGH</span></td><td><code>CWE-94</code><br><small>A03:2021 Injection</small></td><td><strong>Dangerous dynamic code execution (eval)</strong><br><small>&#x27;eval()&#x27; executes arbitrary Python code if given untrusted input.</small></td><td><code>flawed_app.py.txt:45</code><pre class='snippet'>return eval(raw_expr)</pre></td><td>Use ast.literal_eval() for literals or json.loads() for structured data.</td></tr>
+<tr><td><strong>SCR-02</strong></td><td><span class='badge badge-medium'>MEDIUM</span></td><td><code>CWE-79</code><br><small>A03:2021 Injection</small></td><td><strong>Unescaped HTML string assembly (XSS risk)</strong><br><small>Dynamic value is combined into an HTML fragment without html.escape().</small></td><td><code>flawed_app.py.txt:23</code><pre class='snippet'>return &quot;&lt;p&gt;Hello, &quot; + supplied_name + &quot;&lt;/p&gt;&quot;</pre></td><td>Escape untrusted text with html.escape(value, quote=True) or use an auto-escaping template engine.</td></tr>
+<tr><td><strong>SCR-03</strong></td><td><span class='badge badge-medium'>MEDIUM</span></td><td><code>CWE-208</code><br><small>A02:2021 Cryptographic Failures</small></td><td><strong>Non-constant-time secret comparison</strong><br><small>Secret-like values compared with &#x27;==&#x27; or &#x27;!=&#x27; instead of constant-time comparison.</small></td><td><code>flawed_app.py.txt:28</code><pre class='snippet'>return expected_token == supplied_token</pre></td><td>Use secrets.compare_digest(expected, supplied) after validating matching types.</td></tr>
+<tr><td><strong>SCR-05</strong></td><td><span class='badge badge-medium'>MEDIUM</span></td><td><code>CWE-327</code><br><small>A02:2021 Cryptographic Failures</small></td><td><strong>Weak cryptographic hash function (MD5/SHA-1)</strong><br><small>Call to &#x27;hashlib.md5&#x27; uses a broken/fast hash unsuitable for passwords or security.</small></td><td><code>flawed_app.py.txt:33</code><pre class='snippet'>return hashlib.md5(password.encode(&quot;utf-8&quot;)).hexdigest()</pre></td><td>Use hashlib.pbkdf2_hmac(&#x27;sha256&#x27;, ...) with a random salt for passwords, or SHA-256/SHA-3 for integrity.</td></tr>
+      </tbody>
+    </table>
+
+    <h2>2. Remediated Verification (Live In-Memory Checks)</h2>
+    <div class="demo-grid">
+      <div class='card demo-card'><div class='demo-head'><span><strong>SCR-01</strong> · Parameterized SQL Query <code>(CWE-89)</code></span><span class='badge status-pass'>PASS</span></div><p><strong>Flawed:</strong> <code>&quot;SELECT ... WHERE display_name = &#x27;%s&#x27;&quot; % supplied_name</code></p><p><strong>Remediated:</strong> <code>find_user_by_name(cursor, name)</code></p><p><strong>Test Input:</strong> <code>&#x27;alice&#x27; &amp; &quot;&#x27; OR &#x27;1&#x27;=&#x27;1&quot;</code></p><p><strong>Observed:</strong> alice -&gt; (1, &#x27;alice&#x27;); injection-like string -&gt; None; rows intact = 2</p></div>
+<div class='card demo-card'><div class='demo-head'><span><strong>SCR-02</strong> · HTML Text-Context Escaping <code>(CWE-79)</code></span><span class='badge status-pass'>PASS</span></div><p><strong>Flawed:</strong> <code>&quot;&lt;p&gt;Hello, &quot; + supplied_name + &quot;&lt;/p&gt;&quot;</code></p><p><strong>Remediated:</strong> <code>render_greeting_html(name)</code></p><p><strong>Test Input:</strong> <code>&#x27;&lt;script&gt;alert(1)&lt;/script&gt;&#x27;</code></p><p><strong>Observed:</strong> &lt;p&gt;Hello, &amp;lt;script&amp;gt;alert(1)&amp;lt;/script&amp;gt;&lt;/p&gt;</p></div>
+<div class='card demo-card'><div class='demo-head'><span><strong>SCR-03</strong> · Constant-Time Token Comparison <code>(CWE-208)</code></span><span class='badge status-pass'>PASS</span></div><p><strong>Flawed:</strong> <code>expected_token == supplied_token</code></p><p><strong>Remediated:</strong> <code>token_matches(expected, supplied)</code></p><p><strong>Test Input:</strong> <code>matching vs mismatched token</code></p><p><strong>Observed:</strong> match=True, mismatch_rejected=True</p></div>
+<div class='card demo-card'><div class='demo-head'><span><strong>SCR-04</strong> · Allowlist Input Validation <code>(CWE-20)</code></span><span class='badge status-pass'>PASS</span></div><p><strong>Flawed:</strong> <code>Accept raw string with no length or character contract</code></p><p><strong>Remediated:</strong> <code>validate_user_name(value)</code></p><p><strong>Test Input:</strong> <code>&#x27;student_01&#x27; vs &#x27;bad user!&#x27;</code></p><p><strong>Observed:</strong> accepted=&#x27;student_01&#x27;, invalid_rejected=True</p></div>
+<div class='card demo-card'><div class='demo-head'><span><strong>SCR-05</strong> · PBKDF2 Password Hashing &amp; Env Secrets <code>(CWE-916 / CWE-798)</code></span><span class='badge status-pass'>PASS</span></div><p><strong>Flawed:</strong> <code>hashlib.md5(...) &amp; hardcoded API_SECRET_TOKEN</code></p><p><strong>Remediated:</strong> <code>hash_password / verify_password / get_configured_secret</code></p><p><strong>Test Input:</strong> <code>salted PBKDF2-HMAC-SHA256 + unset env check</code></p><p><strong>Observed:</strong> salt=16B, verified=True, wrong_rejected=True, missing_env_rejected=True</p></div>
+<div class='card demo-card'><div class='demo-head'><span><strong>SCR-06</strong> · Canonical Path Traversal Guard <code>(CWE-22)</code></span><span class='badge status-pass'>PASS</span></div><p><strong>Flawed:</strong> <code>open(base_dir + &quot;/&quot; + filename)</code></p><p><strong>Remediated:</strong> <code>safe_join_path(base_dir, filename)</code></p><p><strong>Test Input:</strong> <code>&#x27;notes.txt&#x27; vs &#x27;../../etc/passwd&#x27;</code></p><p><strong>Observed:</strong> safe_name=&#x27;notes.txt&#x27;, traversal_blocked=True</p></div>
+<div class='card demo-card'><div class='demo-head'><span><strong>SCR-07</strong> · Safe Literal Parsing (No eval) <code>(CWE-94)</code></span><span class='badge status-pass'>PASS</span></div><p><strong>Flawed:</strong> <code>eval(raw_expr)</code></p><p><strong>Remediated:</strong> <code>parse_safe_literal(expression)</code></p><p><strong>Test Input:</strong> <code>dict literal vs call expression</code></p><p><strong>Observed:</strong> parsed={&#x27;role&#x27;: &#x27;viewer&#x27;, &#x27;retries&#x27;: 3}, call_expr_blocked=True</p></div>
+    </div>
+
+    <footer>
+      Scope note: Static findings above were produced by the project's AST scanner on the inert source-only training snippet
+      (<code>examples/flawed_app.py.txt</code>) and compared against <code>audit_demo/secure_app.py</code>.
+    </footer>
+  </div>
+</body>
+</html>

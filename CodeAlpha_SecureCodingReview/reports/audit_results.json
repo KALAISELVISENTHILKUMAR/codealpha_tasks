@@ -1,0 +1,203 @@
+{
+  "project": "CodeAlpha Secure Coding Review \u2014 Task 3",
+  "generated_at": "2026-12-06 13:06:17 UTC",
+  "flawed_scan": {
+    "scanned_files": [
+      "C:\\CTF\\CodeAlpha_CyberSecurity_Projects\\CodeAlpha_SecureCodingReview\\examples\\flawed_app.py.txt"
+    ],
+    "total_files": 1,
+    "total_findings": 7,
+    "summary_by_severity": {
+      "HIGH": 4,
+      "MEDIUM": 3,
+      "LOW": 0
+    },
+    "findings": [
+      {
+        "rule_id": "SCR-05",
+        "title": "Hardcoded secret or credential in source",
+        "severity": "HIGH",
+        "cwe": "CWE-798",
+        "owasp": "A07:2021 Identification & Auth Failures",
+        "file_path": "C:\\CTF\\CodeAlpha_CyberSecurity_Projects\\CodeAlpha_SecureCodingReview\\examples\\flawed_app.py.txt",
+        "line": 10,
+        "col": 1,
+        "snippet": "API_SECRET_TOKEN = \"demo-placeholder-secret-value\"",
+        "message": "Variable 'api_secret_token' appears to assign a hardcoded secret literal.",
+        "remediation": "Load secrets from environment variables or a secret manager (e.g., get_configured_secret)."
+      },
+      {
+        "rule_id": "SCR-01",
+        "title": "SQL query built via string formatting/concatenation",
+        "severity": "HIGH",
+        "cwe": "CWE-89",
+        "owasp": "A03:2021 Injection",
+        "file_path": "C:\\CTF\\CodeAlpha_CyberSecurity_Projects\\CodeAlpha_SecureCodingReview\\examples\\flawed_app.py.txt",
+        "line": 18,
+        "col": 12,
+        "snippet": "return cursor.execute(query)",
+        "message": "Dynamic string passed to SQL execute(); untrusted data can alter query syntax.",
+        "remediation": "Use a constant SQL statement with bound parameters: cursor.execute('... WHERE col = ?', (value,))."
+      },
+      {
+        "rule_id": "SCR-06",
+        "title": "Unvalidated dynamic file path in open()",
+        "severity": "HIGH",
+        "cwe": "CWE-22",
+        "owasp": "A01:2021 Broken Access Control",
+        "file_path": "C:\\CTF\\CodeAlpha_CyberSecurity_Projects\\CodeAlpha_SecureCodingReview\\examples\\flawed_app.py.txt",
+        "line": 39,
+        "col": 10,
+        "snippet": "with open(full_path, \"r\", encoding=\"utf-8\") as handle:",
+        "message": "File path constructed dynamically without canonical directory boundary verification.",
+        "remediation": "Validate filename allowlist and verify Path.resolve().is_relative_to(base_dir) (see safe_join_path)."
+      },
+      {
+        "rule_id": "SCR-07",
+        "title": "Dangerous dynamic code execution (eval)",
+        "severity": "HIGH",
+        "cwe": "CWE-94",
+        "owasp": "A03:2021 Injection",
+        "file_path": "C:\\CTF\\CodeAlpha_CyberSecurity_Projects\\CodeAlpha_SecureCodingReview\\examples\\flawed_app.py.txt",
+        "line": 45,
+        "col": 12,
+        "snippet": "return eval(raw_expr)",
+        "message": "'eval()' executes arbitrary Python code if given untrusted input.",
+        "remediation": "Use ast.literal_eval() for literals or json.loads() for structured data."
+      },
+      {
+        "rule_id": "SCR-02",
+        "title": "Unescaped HTML string assembly (XSS risk)",
+        "severity": "MEDIUM",
+        "cwe": "CWE-79",
+        "owasp": "A03:2021 Injection",
+        "file_path": "C:\\CTF\\CodeAlpha_CyberSecurity_Projects\\CodeAlpha_SecureCodingReview\\examples\\flawed_app.py.txt",
+        "line": 23,
+        "col": 5,
+        "snippet": "return \"<p>Hello, \" + supplied_name + \"</p>\"",
+        "message": "Dynamic value is combined into an HTML fragment without html.escape().",
+        "remediation": "Escape untrusted text with html.escape(value, quote=True) or use an auto-escaping template engine."
+      },
+      {
+        "rule_id": "SCR-03",
+        "title": "Non-constant-time secret comparison",
+        "severity": "MEDIUM",
+        "cwe": "CWE-208",
+        "owasp": "A02:2021 Cryptographic Failures",
+        "file_path": "C:\\CTF\\CodeAlpha_CyberSecurity_Projects\\CodeAlpha_SecureCodingReview\\examples\\flawed_app.py.txt",
+        "line": 28,
+        "col": 12,
+        "snippet": "return expected_token == supplied_token",
+        "message": "Secret-like values compared with '==' or '!=' instead of constant-time comparison.",
+        "remediation": "Use secrets.compare_digest(expected, supplied) after validating matching types."
+      },
+      {
+        "rule_id": "SCR-05",
+        "title": "Weak cryptographic hash function (MD5/SHA-1)",
+        "severity": "MEDIUM",
+        "cwe": "CWE-327",
+        "owasp": "A02:2021 Cryptographic Failures",
+        "file_path": "C:\\CTF\\CodeAlpha_CyberSecurity_Projects\\CodeAlpha_SecureCodingReview\\examples\\flawed_app.py.txt",
+        "line": 33,
+        "col": 12,
+        "snippet": "return hashlib.md5(password.encode(\"utf-8\")).hexdigest()",
+        "message": "Call to 'hashlib.md5' uses a broken/fast hash unsuitable for passwords or security.",
+        "remediation": "Use hashlib.pbkdf2_hmac('sha256', ...) with a random salt for passwords, or SHA-256/SHA-3 for integrity."
+      }
+    ],
+    "errors": []
+  },
+  "secure_scan": {
+    "scanned_files": [
+      "C:\\CTF\\CodeAlpha_CyberSecurity_Projects\\CodeAlpha_SecureCodingReview\\audit_demo\\secure_app.py"
+    ],
+    "total_files": 1,
+    "total_findings": 0,
+    "summary_by_severity": {
+      "HIGH": 0,
+      "MEDIUM": 0,
+      "LOW": 0
+    },
+    "findings": [],
+    "errors": []
+  },
+  "demos": [
+    {
+      "rule_id": "SCR-01",
+      "cwe": "CWE-89",
+      "title": "Parameterized SQL Query",
+      "vulnerable_pattern": "\"SELECT ... WHERE display_name = '%s'\" % supplied_name",
+      "secure_function": "find_user_by_name(cursor, name)",
+      "test_input": "'alice' & \"' OR '1'='1\"",
+      "observed_output": "alice -> (1, 'alice'); injection-like string -> None; rows intact = 2",
+      "passed": true
+    },
+    {
+      "rule_id": "SCR-02",
+      "cwe": "CWE-79",
+      "title": "HTML Text-Context Escaping",
+      "vulnerable_pattern": "\"<p>Hello, \" + supplied_name + \"</p>\"",
+      "secure_function": "render_greeting_html(name)",
+      "test_input": "'<script>alert(1)</script>'",
+      "observed_output": "<p>Hello, &lt;script&gt;alert(1)&lt;/script&gt;</p>",
+      "passed": true
+    },
+    {
+      "rule_id": "SCR-03",
+      "cwe": "CWE-208",
+      "title": "Constant-Time Token Comparison",
+      "vulnerable_pattern": "expected_token == supplied_token",
+      "secure_function": "token_matches(expected, supplied)",
+      "test_input": "matching vs mismatched token",
+      "observed_output": "match=True, mismatch_rejected=True",
+      "passed": true
+    },
+    {
+      "rule_id": "SCR-04",
+      "cwe": "CWE-20",
+      "title": "Allowlist Input Validation",
+      "vulnerable_pattern": "Accept raw string with no length or character contract",
+      "secure_function": "validate_user_name(value)",
+      "test_input": "'student_01' vs 'bad user!'",
+      "observed_output": "accepted='student_01', invalid_rejected=True",
+      "passed": true
+    },
+    {
+      "rule_id": "SCR-05",
+      "cwe": "CWE-916 / CWE-798",
+      "title": "PBKDF2 Password Hashing & Env Secrets",
+      "vulnerable_pattern": "hashlib.md5(...) & hardcoded API_SECRET_TOKEN",
+      "secure_function": "hash_password / verify_password / get_configured_secret",
+      "test_input": "salted PBKDF2-HMAC-SHA256 + unset env check",
+      "observed_output": "salt=16B, verified=True, wrong_rejected=True, missing_env_rejected=True",
+      "passed": true
+    },
+    {
+      "rule_id": "SCR-06",
+      "cwe": "CWE-22",
+      "title": "Canonical Path Traversal Guard",
+      "vulnerable_pattern": "open(base_dir + \"/\" + filename)",
+      "secure_function": "safe_join_path(base_dir, filename)",
+      "test_input": "'notes.txt' vs '../../etc/passwd'",
+      "observed_output": "safe_name='notes.txt', traversal_blocked=True",
+      "passed": true
+    },
+    {
+      "rule_id": "SCR-07",
+      "cwe": "CWE-94",
+      "title": "Safe Literal Parsing (No eval)",
+      "vulnerable_pattern": "eval(raw_expr)",
+      "secure_function": "parse_safe_literal(expression)",
+      "test_input": "dict literal vs call expression",
+      "observed_output": "parsed={'role': 'viewer', 'retries': 3}, call_expr_blocked=True",
+      "passed": true
+    }
+  ],
+  "tests": {
+    "tests_run": 19,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "was_successful": true
+  }
+}

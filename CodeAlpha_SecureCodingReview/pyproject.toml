@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "codealpha-secure-coding-review"
+version = "2.0.0"
+description = "Educational AST static security scanner, secure coding remediation suite, and audit dashboard"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+dependencies = []
+
+[project.scripts]
+codealpha-audit = "audit_demo.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["audit_demo*"]
+
+[tool.unittest]
+# Tests are run with: python -m unittest discover -s tests -v
