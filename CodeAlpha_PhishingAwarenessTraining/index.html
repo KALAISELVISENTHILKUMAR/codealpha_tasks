@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101a2e">
+  <meta name="description" content="A safe, interactive learning module for recognizing phishing cues and practicing calm, secure responses.">
+  <title>Signal / Safe — Phishing Awareness Lab</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="Signal Safe home"><span class="brand-mark" aria-hidden="true">S</span><span>signal<span class="brand-slash"> / </span>safe</span></a>
+    <nav aria-label="Main navigation"><a href="#learn">Learning path</a><a href="#quiz">Knowledge check</a><a href="#playbook">Quick playbook</a></nav>
+    <span class="safe-badge"><span aria-hidden="true">●</span> SAFE PRACTICE</span>
+  </header>
+  <main id="main">
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <div class="hero-copy"><p class="eyebrow"><span class="eyebrow-line"></span> A practical security micro-course</p>
+        <h1 id="hero-title">Pause the rush.<br><span>Read the signal.</span></h1>
+        <p class="hero-intro">Learn to spot suspicious messages, question unexpected requests, and choose a safer next step—without ever putting real accounts or data at risk.</p>
+        <div class="hero-actions"><a class="button button-primary" href="#learn">Start learning <span aria-hidden="true">↓</span></a><span class="duration"><span aria-hidden="true">◷</span> About 6 minutes</span></div>
+        <p class="fiction-note"><span aria-hidden="true">✳</span> Every message and address here is fictional and uses the reserved <code>.example</code> domain.</p>
+      </div>
+      <div class="hero-visual" aria-label="Illustration of a message being reviewed safely">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="mail-card"><div class="mail-top"><span class="mail-dot"></span><span>INBOX / REVIEW</span><span class="mail-menu">•••</span></div><div class="mail-sender"><div class="avatar">?</div><div><strong>Account Desk</strong><small>to: you · just now</small></div><span class="tiny-warning">CHECK</span></div><div class="mail-body"><div class="skeleton wide"></div><div class="skeleton medium"></div><div class="message-snippet">“Act now to keep your access.”</div><div class="skeleton short"></div></div><div class="mail-link"><span aria-hidden="true">↗</span> portal-login.example</div><div class="mail-footer"><span>UNEXPECTED?</span><span class="pause-icon">Ⅱ</span></div></div>
+        <div class="visual-caption"><span class="caption-check">✓</span><span><strong>Notice. Verify. Report.</strong><small>A habit worth building.</small></span></div><div class="hero-chip chip-top">01 / PAUSE</div><div class="hero-chip chip-bottom">TRUST, THEN VERIFY</div>
+      </div>
+    </section>
+    <section class="stats" aria-label="Course overview"><div><span class="stat-number">03</span><span class="stat-label">short lessons</span></div><div><span class="stat-number">05</span><span class="stat-label">quiz questions</span></div><div><span class="stat-number">01</span><span class="stat-label">safer habit at a time</span></div><p>Curiosity is your first line of defense.</p></section>
+    <section class="section learning" id="learn" aria-labelledby="learn-title">
+      <div class="section-heading"><div><p class="eyebrow"><span class="eyebrow-line"></span> THE LEARNING PATH</p><h2 id="learn-title">Small clues.<br><span>Smarter choices.</span></h2></div><p class="section-intro">Scammers try to make a message feel routine, urgent, or personal. Build a repeatable pause-and-check habit instead.</p></div>
+      <div class="lesson-grid">
+        <article class="lesson-card" id="email-cues"><div class="card-top"><span class="lesson-index">01</span><span class="card-symbol" aria-hidden="true">✉</span></div><p class="card-kicker">READ THE MESSAGE</p><h3>Spot email red flags</h3><p>Look for pressure, unexpected asks, odd sender details, and links that do not match the story.</p>
+          <div class="sample-email"><div class="sample-label"><span>FICTIONAL SAMPLE</span><span class="sample-flag">REVIEW</span></div><p><b>From</b> &nbsp; Help Team &lt;helpdesk@service-alert.example&gt;</p><p><b>Subject</b> &nbsp; Action required: mailbox notice</p><div class="email-quote">“Your mailbox will close in 30 minutes. Confirm your details to restore access.”</div><div class="email-cues"><span>Urgency</span><span>Vague sender</span><span>Data request</span></div></div>
+          <details class="takeaway"><summary>Why should I pause?</summary><p>Unexpected urgency and a request to “confirm details” are warning signs. Don't reply or use an embedded link to investigate. Verify through a known, independent channel.</p></details>
+        </article>
+        <article class="lesson-card"><div class="card-top"><span class="lesson-index">02</span><span class="card-symbol" aria-hidden="true">⌁</span></div><p class="card-kicker">READ THE ADDRESS</p><h3>Question the domain</h3><p>Read a web address from right to left around its final domain. A familiar word in a subdomain is not proof of who owns it.</p>
+          <div class="url-demo"><div class="url-row"><span class="url-status">LOOKALIKE</span><code>account.<em>brand</em>-check.example</code></div><div class="url-row url-row-safe"><span class="url-status">TRAINING</span><code>accounts.<em>brand</em>.example</code></div><div class="url-legend"><span><i class="dot-alert"></i> “brand” is just text in a different domain</span><span><i class="dot-safe"></i> a fictional example for comparison</span></div></div>
+          <details class="takeaway"><summary>What can a URL tell me?</summary><p>Check the actual registered domain, spelling, extra words, and unexpected suffixes. HTTPS alone doesn't prove a site is trustworthy. Don't open these examples: they are inert display text and aren't links.</p></details>
+        </article>
+        <article class="lesson-card"><div class="card-top"><span class="lesson-index">03</span><span class="card-symbol" aria-hidden="true">◉</span></div><p class="card-kicker">READ THE REQUEST</p><h3>Recognize social pressure</h3><p>Manipulation often borrows authority, urgency, helpfulness, or secrecy to get you to act before you think.</p>
+          <div class="scenario"><span class="scenario-tag">FICTIONAL CHAT SCENARIO</span><blockquote>“Hi, I’m with the event team. Our lead is tied up—could you send the attendee list to this new address right away? Please keep it quiet.”</blockquote><div class="scenario-prompt">What stands out? <span>New recipient · urgency · secrecy</span></div></div>
+          <details class="takeaway"><summary>What is a safer response?</summary><p>Don't send the list. Independently confirm the request and recipient through a trusted workplace channel. Follow your organization's data-sharing rules and report suspicious contact.</p></details>
+        </article>
+      </div>
+    </section>
+    <section class="playbook" id="playbook" aria-labelledby="playbook-title"><div class="playbook-inner"><div><p class="eyebrow"><span class="eyebrow-line"></span> YOUR QUICK PLAYBOOK</p><h2 id="playbook-title">When in doubt,<br><span>take the safe route.</span></h2><p class="playbook-copy">You don't have to prove a message is malicious before you slow down and check.</p></div><ol class="steps"><li><span>01</span><div><strong>Pause</strong><p>Resist urgent prompts. Don't click, reply, download, or share.</p></div></li><li><span>02</span><div><strong>Verify independently</strong><p>Use a known official app, saved bookmark, or contact method—not details in the message.</p></div></li><li><span>03</span><div><strong>Report and recover</strong><p>Use your organization's reporting process. If you already interacted, tell your IT/security team promptly.</p></div></li></ol></div></section>
+    <section class="quiz-section" id="quiz" aria-labelledby="quiz-title"><div class="quiz-head"><div><p class="eyebrow"><span class="eyebrow-line"></span> KNOWLEDGE CHECK</p><h2 id="quiz-title">Would you spot the signal?</h2><p>Five quick scenarios. Choose the safest next step; learn from every answer.</p></div><div class="quiz-score" aria-live="polite"><span class="score-number" id="score-number">0</span><span>POINTS</span></div></div>
+      <div class="quiz-panel" id="quiz-panel"><div class="quiz-progress-line"><span id="progress-label">QUESTION 01 / 05</span><span id="progress-track" role="progressbar" aria-label="Quiz progress" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0"><i id="progress-fill"></i></span></div><h3 id="question-text" tabindex="-1"></h3><div class="options" id="options" role="group" aria-labelledby="question-text"></div><div class="feedback" id="feedback" role="status" aria-live="polite" hidden></div><div class="quiz-controls"><span id="answer-hint">Select one answer to see the explanation.</span><button class="button button-dark" id="next-button" type="button" disabled>Check answer <span aria-hidden="true">→</span></button></div></div>
+      <div class="quiz-result" id="quiz-result" hidden aria-live="polite"><span class="result-icon" aria-hidden="true">✓</span><p class="eyebrow">COURSE COMPLETE</p><h3 id="result-title">Good work.</h3><p id="result-copy"></p><button class="button button-primary" id="replay-button" type="button">Replay the quiz <span aria-hidden="true">↻</span></button></div>
+    </section>
+    <section class="closing"><span class="closing-mark" aria-hidden="true">S</span><p>Security is a practice, not a perfect score.</p><a href="#home">Back to the beginning ↑</a></section>
+  </main>
+  <footer><span>Signal / Safe · Awareness training</span><span>Fictional examples only · No data collected · No external links</span></footer>
+</body>
+</html>
