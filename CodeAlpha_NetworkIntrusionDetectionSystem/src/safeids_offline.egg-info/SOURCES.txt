@@ -1,0 +1,14 @@
+LICENSE
+README.md
+pyproject.toml
+src/safeids/__init__.py
+src/safeids/cli.py
+src/safeids/detector.py
+src/safeids/events.py
+src/safeids/report.py
+src/safeids_offline.egg-info/PKG-INFO
+src/safeids_offline.egg-info/SOURCES.txt
+src/safeids_offline.egg-info/dependency_links.txt
+src/safeids_offline.egg-info/entry_points.txt
+src/safeids_offline.egg-info/top_level.txt
+tests/test_safeids.py

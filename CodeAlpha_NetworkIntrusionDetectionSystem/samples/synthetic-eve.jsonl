@@ -1,0 +1,9 @@
+{"timestamp":"2026-05-04T10:00:00.000Z","event_type":"flow","src_ip":"192.0.2.10","src_port":51000,"dest_ip":"198.51.100.20","dest_port":443,"proto":"TCP","app_proto":"tls","flow":{"state":"established"},"tls":{"sni":"portal.example.org"}}
+{"timestamp":"2026-05-04T10:00:03.000Z","event_type":"dns","src_ip":"192.0.2.10","src_port":53000,"dest_ip":"192.0.2.1","dest_port":53,"proto":"UDP","dns":{"rrname":"updates.example.org"}}
+{"timestamp":"2026-05-04T10:01:00.000Z","event_type":"flow","src_ip":"192.0.2.50","src_port":41001,"dest_ip":"198.51.100.77","dest_port":21,"proto":"TCP","flow":{"state":"new"}}
+{"timestamp":"2026-05-04T10:01:04.000Z","event_type":"flow","src_ip":"192.0.2.50","src_port":41002,"dest_ip":"198.51.100.77","dest_port":22,"proto":"TCP","flow":{"state":"new"}}
+{"timestamp":"2026-05-04T10:01:08.000Z","event_type":"flow","src_ip":"192.0.2.50","src_port":41003,"dest_ip":"198.51.100.77","dest_port":23,"proto":"TCP","flow":{"state":"new"}}
+{"timestamp":"2026-05-04T10:01:12.000Z","event_type":"flow","src_ip":"192.0.2.50","src_port":41004,"dest_ip":"198.51.100.77","dest_port":25,"proto":"TCP","flow":{"state":"new"}}
+{"timestamp":"2026-05-04T10:01:16.000Z","event_type":"flow","src_ip":"192.0.2.50","src_port":41005,"dest_ip":"198.51.100.77","dest_port":53,"proto":"TCP","flow":{"state":"new"}}
+{"timestamp":"2026-05-04T10:02:00.000Z","event_type":"dns","src_ip":"192.0.2.50","src_port":53001,"dest_ip":"192.0.2.1","dest_port":53,"proto":"UDP","dns":{"rrname":"c2-check.example.invalid"}}
+{"timestamp":"2026-05-04T10:02:05.000Z","event_type":"tls","src_ip":"192.0.2.50","src_port":52000,"dest_ip":"198.51.100.88","dest_port":443,"proto":"TCP","tls":{"sni":"login-phish.example.top"}}
